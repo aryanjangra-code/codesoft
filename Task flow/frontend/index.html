@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>TaskFlow — Make room for focused work</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section id="authView" class="auth-view" aria-labelledby="authTitle">
+        <div class="auth-brand">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span>TaskFlow</span>
+        </div>
+        <div class="auth-card">
+          <p class="eyebrow">YOUR DAY, IN FLOW</p>
+          <h1 id="authTitle">Welcome back</h1>
+          <p id="authSubtitle" class="muted">Sign in to pick up where you left off.</p>
+
+          <form id="authForm" novalidate>
+            <div id="registerNameField" class="field" hidden>
+              <label for="authName">Name</label>
+              <input id="authName" name="name" type="text" minlength="2" maxlength="50" autocomplete="name">
+              <p class="field-error" data-error-for="name"></p>
+            </div>
+            <div class="field">
+              <label for="authEmail">Email</label>
+              <input id="authEmail" name="email" type="email" autocomplete="email" required>
+              <p class="field-error" data-error-for="email"></p>
+            </div>
+            <div class="field">
+              <label for="authPassword">Password</label>
+              <input id="authPassword" name="password" type="password" minlength="8" autocomplete="current-password" required>
+              <p class="field-hint" id="passwordHint" hidden>At least 8 characters, including a letter and a number.</p>
+              <p class="field-error" data-error-for="password"></p>
+            </div>
+            <p id="authFormError" class="form-error" role="alert"></p>
+            <button id="authSubmit" class="button button-primary button-wide" type="submit">Sign in</button>
+          </form>
+
+          <p class="auth-switch">
+            <span id="authSwitchText">New to TaskFlow?</span>
+            <button id="authModeToggle" class="text-button" type="button">Create an account</button>
+          </p>
+        </div>
+        <p class="auth-footer">A little structure goes a long way.</p>
+      </section>
+
+      <section id="appView" class="app-view" aria-label="TaskFlow workspace" hidden>
+        <header class="topbar">
+          <a class="brand" href="#" aria-label="TaskFlow home">
+            <span class="brand-mark" aria-hidden="true">T</span>
+            <span>TaskFlow</span>
+          </a>
+          <div class="account-tools">
+            <span id="userGreeting" class="user-greeting"></span>
+            <button id="logoutButton" class="button button-quiet" type="button">Log out</button>
+          </div>
+        </header>
+
+        <div class="workspace">
+          <section class="welcome-row">
+            <div>
+              <p class="eyebrow">YOUR WORKSPACE</p>
+              <h1>Make today count.</h1>
+              <p class="muted">A clear view of what matters, one task at a time.</p>
+            </div>
+            <button id="addTaskButton" class="button button-primary" type="button">
+              <span aria-hidden="true">＋</span> Add task
+            </button>
+          </section>
+
+          <section class="summary-section" aria-label="Task summary">
+            <div class="summary-card summary-total">
+              <span class="summary-label">Total tasks</span>
+              <strong id="summaryTotal">—</strong>
+              <span class="summary-footnote">In your workspace</span>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">Pending</span>
+              <strong id="summaryPending">—</strong>
+              <span class="summary-footnote">Ready when you are</span>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">In progress</span>
+              <strong id="summaryInProgress">—</strong>
+              <span class="summary-footnote">Moving forward</span>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">Completed</span>
+              <strong id="summaryCompleted">—</strong>
+              <span class="summary-footnote">Nicely done</span>
+            </div>
+            <div class="summary-card summary-warning">
+              <span class="summary-label">Overdue</span>
+              <strong id="summaryOverdue">—</strong>
+              <span class="summary-footnote">Needs attention</span>
+            </div>
+            <div class="summary-card">
+              <span class="summary-label">Due today</span>
+              <strong id="summaryDueToday">—</strong>
+              <span class="summary-footnote">Keep on your radar</span>
+            </div>
+          </section>
+
+          <section class="tasks-section" aria-labelledby="tasksHeading">
+            <div class="section-heading">
+              <div>
+                <h2 id="tasksHeading">Your tasks</h2>
+                <p class="muted">Filter, sort, and focus on what comes next.</p>
+              </div>
+            </div>
+
+            <form id="filtersForm" class="toolbar" role="search">
+              <label class="search-field">
+                <span class="visually-hidden">Search tasks</span>
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input id="searchInput" type="search" placeholder="Search tasks..." autocomplete="off">
+              </label>
+              <label class="filter-field">
+                <span class="visually-hidden">Filter by status</span>
+                <select id="statusFilter">
+                  <option value="">All statuses</option>
+                  <option value="pending">Pending</option>
+                  <option value="in_progress">In progress</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </label>
+              <label class="filter-field">
+                <span class="visually-hidden">Filter by priority</span>
+                <select id="priorityFilter">
+                  <option value="">All priorities</option>
+                  <option value="high">High priority</option>
+                  <option value="medium">Medium priority</option>
+                  <option value="low">Low priority</option>
+                </select>
+              </label>
+              <label class="filter-field">
+                <span class="visually-hidden">Sort tasks by</span>
+                <select id="sortFilter">
+                  <option value="createdAt">Date created</option>
+                  <option value="dueDate">Due date</option>
+                  <option value="priority">Priority</option>
+                  <option value="title">Title</option>
+                </select>
+              </label>
+              <button id="orderButton" class="button button-quiet order-button" type="button" aria-label="Sort descending">
+                <span id="orderLabel">Newest</span>
+                <span id="orderIcon" aria-hidden="true">↓</span>
+              </button>
+            </form>
+
+            <div id="taskList" class="task-list" aria-live="polite" aria-busy="false">
+              <p class="loading-state">Loading your tasks…</p>
+            </div>
+
+            <nav id="pagination" class="pagination" aria-label="Task pages" hidden>
+              <span id="paginationInfo" class="muted"></span>
+              <div class="pagination-actions">
+                <button id="previousPage" class="button button-quiet" type="button">Previous</button>
+                <button id="nextPage" class="button button-quiet" type="button">Next</button>
+              </div>
+            </nav>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="taskDialog" class="task-dialog" aria-labelledby="taskDialogTitle">
+      <form id="taskForm" class="task-form" novalidate>
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">TASK DETAILS</p>
+            <h2 id="taskDialogTitle">Add a task</h2>
+          </div>
+          <button id="closeDialogButton" class="icon-button" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <div class="field">
+          <label for="taskTitle">Title <span class="required-mark" aria-hidden="true">*</span></label>
+          <input id="taskTitle" name="title" type="text" maxlength="120" required>
+          <p class="field-error" data-error-for="title"></p>
+        </div>
+        <div class="field">
+          <label for="taskDescription">Description <span class="optional-label">Optional</span></label>
+          <textarea id="taskDescription" name="description" rows="4" maxlength="1000"></textarea>
+          <p class="field-error" data-error-for="description"></p>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="taskStatus">Status</label>
+            <select id="taskStatus" name="status">
+              <option value="pending">Pending</option>
+              <option value="in_progress">In progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority" name="priority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="taskDueDate">Due date <span class="optional-label">Optional</span></label>
+          <input id="taskDueDate" name="dueDate" type="date">
+          <p class="field-error" data-error-for="dueDate"></p>
+        </div>
+        <p id="taskFormError" class="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button id="cancelDialogButton" class="button button-quiet" type="button">Cancel</button>
+          <button id="saveTaskButton" class="button button-primary" type="submit">Save task</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
