@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>LinkTrack - shorter links, clearer insights</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./config.js" defer></script>
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="LinkTrack home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>LinkTrack</span>
+      </a>
+      <div id="account-bar" class="account-bar" hidden>
+        <span id="welcome-user" class="welcome-user"></span>
+        <button id="logout-button" class="button button-quiet" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section id="auth-view" class="auth-layout" aria-labelledby="auth-heading">
+        <div class="auth-intro">
+          <p class="eyebrow">LINKS, MADE CLEAR</p>
+          <h1 id="auth-heading">A little link.<br><span>A lot more insight.</span></h1>
+          <p>Create short, memorable links and see how they perform - all in one simple dashboard.</p>
+        </div>
+
+        <div class="panel auth-panel">
+          <div class="auth-tabs" role="group" aria-label="Account action">
+            <button id="show-login" class="tab-button is-active" type="button" aria-pressed="true">Sign in</button>
+            <button id="show-register" class="tab-button" type="button" aria-pressed="false">Create account</button>
+          </div>
+          <form id="login-form" class="auth-form">
+            <h2>Welcome back</h2>
+            <p class="muted">Sign in to manage your short links.</p>
+            <label for="login-email">Email address</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" required maxlength="254">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <p id="login-error" class="form-message error-message" role="alert" hidden></p>
+            <button class="button button-primary button-wide" type="submit">Sign in</button>
+          </form>
+
+          <form id="register-form" class="auth-form" hidden>
+            <h2>Create your account</h2>
+            <p class="muted">Your links and analytics are private to you.</p>
+            <label for="register-name">Name</label>
+            <input id="register-name" name="name" type="text" autocomplete="name" required maxlength="80">
+            <label for="register-email">Email address</label>
+            <input id="register-email" name="email" type="email" autocomplete="email" required maxlength="254">
+            <label for="register-password">Password</label>
+            <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            <p class="field-hint">At least 8 characters, including a letter and a number.</p>
+            <p id="register-error" class="form-message error-message" role="alert" hidden></p>
+            <button class="button button-primary button-wide" type="submit">Create account</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="dashboard-view" class="dashboard" aria-labelledby="dashboard-heading" hidden>
+        <div class="dashboard-heading">
+          <div>
+            <p class="eyebrow">YOUR WORKSPACE</p>
+            <h1 id="dashboard-heading">Link dashboard</h1>
+            <p class="muted">Create, organize, and understand your short links.</p>
+          </div>
+        </div>
+
+        <section class="panel create-panel" aria-labelledby="create-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">GET STARTED</p>
+              <h2 id="create-heading">Shorten a URL</h2>
+            </div>
+            <span class="section-icon" aria-hidden="true">+</span>
+          </div>
+          <form id="create-form" class="create-form" novalidate>
+            <div class="field-group">
+              <label for="original-url">Destination URL</label>
+              <input id="original-url" name="originalUrl" type="url" placeholder="https://example.com/your-long-link" required maxlength="2048">
+            </div>
+            <div class="field-group alias-field">
+              <label for="custom-alias">Custom alias <span class="optional">(optional)</span></label>
+              <input id="custom-alias" name="customAlias" type="text" placeholder="my-link" pattern="[A-Za-z0-9_-]{3,30}" maxlength="30" autocomplete="off">
+            </div>
+            <button id="create-button" class="button button-primary create-button" type="submit">Create short link</button>
+            <p id="create-error" class="form-message error-message create-feedback" role="alert" hidden></p>
+            <div id="create-success" class="create-success" role="status" hidden>
+              <div>
+                <span class="success-label">Your short link is ready</span>
+                <a id="created-short-url" href="#" target="_blank" rel="noopener noreferrer"></a>
+              </div>
+              <button id="copy-created-link" class="button button-secondary" type="button">Copy</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel links-panel" aria-labelledby="links-heading">
+          <div class="links-title-row">
+            <div>
+              <p class="eyebrow">YOUR LINKS</p>
+              <h2 id="links-heading">All links</h2>
+            </div>
+            <span id="link-count" class="count-pill">0 links</span>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-field">
+              <span class="visually-hidden">Search your links</span>
+              <span class="search-icon" aria-hidden="true"></span>
+              <input id="search-input" type="search" placeholder="Search links" autocomplete="off">
+            </label>
+            <label class="sort-field">
+              <span class="visually-hidden">Sort links by</span>
+              <select id="sort-select">
+                <option value="createdAt">Newest first</option>
+                <option value="clickCount">Most clicks</option>
+                <option value="lastClickedAt">Last clicked</option>
+              </select>
+            </label>
+            <label class="order-field">
+              <span class="visually-hidden">Sort order</span>
+              <select id="order-select">
+                <option value="desc">Descending</option>
+                <option value="asc">Ascending</option>
+              </select>
+            </label>
+          </div>
+
+          <p id="links-status" class="list-status muted" role="status">Your links will appear here.</p>
+          <div id="links-table-wrap" class="table-wrap" hidden>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Short link</th>
+                  <th scope="col">Destination</th>
+                  <th scope="col">Clicks</th>
+                  <th scope="col">Created</th>
+                  <th scope="col">Last clicked</th>
+                  <th scope="col"><span class="visually-hidden">Link actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="links-table-body"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span id="page-status" class="muted">Page 1</span>
+            <div class="pagination-actions">
+              <button id="previous-page" class="button button-quiet" type="button" disabled>Previous</button>
+              <button id="next-page" class="button button-quiet" type="button" disabled>Next</button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="analytics-dialog" class="analytics-dialog" aria-labelledby="analytics-heading">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">LINK PERFORMANCE</p>
+          <h2 id="analytics-heading">Analytics</h2>
+        </div>
+        <button id="close-analytics" class="icon-button" type="button" aria-label="Close analytics">x</button>
+      </div>
+      <div class="analytics-controls" role="group" aria-label="Analytics date range">
+        <button class="range-button is-active" type="button" data-days="7" aria-pressed="true">7 days</button>
+        <button class="range-button" type="button" data-days="30" aria-pressed="false">30 days</button>
+      </div>
+      <div id="analytics-status" class="list-status muted" role="status" hidden></div>
+      <div id="analytics-content">
+        <div class="analytics-stats">
+          <article class="stat-card">
+            <span>Total clicks</span>
+            <strong id="analytics-total">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Last clicked</span>
+            <strong id="analytics-last-clicked">Never</strong>
+          </article>
+        </div>
+        <section class="chart-section" aria-labelledby="chart-heading">
+          <h3 id="chart-heading">Clicks per day</h3>
+          <p id="chart-empty" class="empty-chart muted" hidden>No clicks in this date range yet.</p>
+          <div id="click-chart" class="click-chart" role="img" aria-label="Daily click counts"></div>
+        </section>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
